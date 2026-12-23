@@ -40,7 +40,6 @@
                 "zh-cn": "初始适配器"
             }
         },
-        "title": "Template plugin",
         "titleLang": {
             "en": "Template plugin",
             "de": "Template plugin",
@@ -51,7 +50,8 @@
             "it": "Template plugin",
             "es": "Template plugin",
             "pl": "Wtyczka szablonów",
-            "zh-cn": "模板插件"
+            "zh-cn": "模板插件",
+            "uk": "Шаблон плагіна"
         },
         "desc": {
             "en": "ioBroker Homebridge Adapter Plugin",
@@ -63,7 +63,8 @@
             "it": "Adattatore Homebridge ioBroker Plugin",
             "es": "Adaptador Homebridge ioBroker Plugin",
             "pl": "Wtyczka adaptera ioBroker Homebridge",
-            "zh-cn": "ioBroker Homebridge 适配器插件"
+            "zh-cn": "ioBroker Homebridge 适配器插件",
+            "uk": "Плагін адаптера ioBroker Homebridge"
         },
         "authors": [
             "@@Author@@ <@@email@@>"
@@ -71,7 +72,6 @@
         "platform": "Javascript/Node.js",
         "mode": "daemon",
         "icon": "ham-template.png",
-        "materialize": true,
         "enabled": true,
         "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.ham-template/master/admin/ham-template.png",
         "keywords": [
@@ -81,13 +81,28 @@
         "readme": "https://github.com/ioBroker/ioBroker.ham-template/blob/master/README.md",
         "loglevel": "info",
         "type": "general",
-        "license": "TBD",
         "dependencies": [
             {
-                "js-controller": ">=2.0.0"
+                "js-controller": ">=6.0.11"
             }
         ],
-        "tier": 2
+        "tier": 2,
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "compact": false,
+        "stopTimeout": 5000,
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.17"
+            }
+        ],
+        "connectionType": "local",
+        "dataSource": "push",
+        "adminUI": {
+            "config": "json"
+        }
     },
     "native": {
         "ignoreInfoAccessoryServices": true,
@@ -96,11 +111,10 @@
             "accessories": [],
             "platforms": [
                 {
-                    "platform": "Seasons",
+                    "platform": "Homebridge Seasons",
                     "name": "Seasons",
-                    "calendar": "meteorologic",
                     "hemisphere": "north",
-                    "display": "both"
+                    "useAstronomicCalendar": false
                 }
             ]
         }
