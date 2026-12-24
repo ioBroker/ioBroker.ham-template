@@ -9,6 +9,8 @@ you can update package.json with "dependencies" write valid name and version of 
 
 And then extend the config for homebridge in io-package.json at "wrapperConfig".
 
+The attribute `characteristicPollingInterval` in io-package.json is the interval in seconds in which the adapter reads all values. The example plugin needs it, because it calculates the season only when the value is read. Set it to 0 and `dataSource` to `push` if your plugin reports changes itself.
+
 Then adapt the settings dialog in `admin/jsonConfig.json` and its translations in `admin/i18n`. Attributes like `wrapperConfig.platforms.0.hemisphere` change the configuration of the plugin directly.
 
 Last step is to replace the ID in `test/integrationAdapter.js` by a state of the plugin.

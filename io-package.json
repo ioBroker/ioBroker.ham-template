@@ -99,14 +99,14 @@
             }
         ],
         "connectionType": "local",
-        "dataSource": "push",
+        "dataSource": "poll",
         "adminUI": {
             "config": "json"
         }
     },
     "native": {
         "ignoreInfoAccessoryServices": true,
-        "characteristicPollingInterval": 0,
+        "characteristicPollingInterval": 3600,
         "wrapperConfig": {
             "accessories": [],
             "platforms": [
