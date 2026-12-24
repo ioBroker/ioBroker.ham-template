@@ -7,6 +7,8 @@
 After the renaming from [this](https://github.com/ioBroker/ioBroker.template#steps) is executed,
 you can update package.json with "dependencies" write valid name and version of homebridge module.
 
+The template uses the plugin [homebridge-seasons](https://www.npmjs.com/package/homebridge-seasons) as example. `homebridge-template` in this README is a placeholder, replace it by the name of your plugin.
+
 And then extend the config for homebridge in io-package.json at "wrapperConfig".
 
 The attribute `characteristicPollingInterval` in io-package.json is the interval in seconds in which the adapter reads all values. The example plugin needs it, because it calculates the season only when the value is read. Set it to 0 and `dataSource` to `push` if your plugin reports changes itself.
