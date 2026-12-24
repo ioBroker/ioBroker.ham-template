@@ -1,12 +1,10 @@
-/* jshint -W097 */
-/* jshint strict: false */
-/* jslint node: true */
-/* jslint esversion: 6 */
 'use strict';
 
-const IOB_HB = require(require.resolve('iobroker.ham'));
-const pack = require('./io-package.json');
-IOB_HB({
-    name: pack.common.name //,
-    // exitAfter: 10000    // comment in if used as schedule and needs to exit set delay in ms
+const startHam = require('iobroker.ham');
+const { common } = require('./io-package.json');
+
+startHam({
+    name: common.name,
+    // for adapters with the mode "schedule": time in ms until the adapter stops
+    // exitAfter: 10000,
 });
