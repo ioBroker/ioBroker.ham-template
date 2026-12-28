@@ -8,3 +8,6 @@ node_modules
 # ioBroker release script
 .commitinfo
 .commitmessage
+
+# Git worktrees of Claude Code
+.claude/worktrees/
